@@ -6,7 +6,7 @@ import { CartContext } from "../CartContext";
 function Card(book) {
   let linkName = book.name;
   linkName = linkName.replaceAll(" ", "-");
-  const { items, setItems, addToCart } = useContext(CartContext);
+  const { addToCart } = useContext(CartContext);
   return (
     <div className="card">
       <Link to={`/catalog/${linkName}`}>
@@ -18,10 +18,10 @@ function Card(book) {
         <h3>{book.author}</h3>
         <p>{book.date}</p>
         <h3>
-          {book.badge === "summer sale" ? ( //will be change to a more secure way when i will add server side
+          {book.finalPrice < book.price ? ( 
             <>
               <del>{book.price}</del>
-              <ins>{book.price * 0.95}</ins>
+              <ins>{book.finalPrice}</ins>
             </>
           ) : (
             book.price
@@ -49,6 +49,7 @@ Card.propTypes = {
   img: PropTypes.string,
   badge: PropTypes.string,
   price: PropTypes.number,
+  finalPrice: PropTypes.number,
 };
 
 export default Card;

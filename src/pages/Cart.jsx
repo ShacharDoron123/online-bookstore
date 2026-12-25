@@ -1,10 +1,13 @@
-import { books } from "../data/books";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "../CartContext";
 
 function Cart() {
+
   const { items, removeItem } = useContext(CartContext);
+
+      
+    
 
   let totalPrice = 0;
   let discount = 0;
@@ -15,8 +18,8 @@ function Cart() {
 
     totalPrice += itemTotal;
 
-    if (item.badge === "summer sale") {
-      discount += itemTotal * 0.05;
+    if (item.finalPrice < item.price) {
+      discount += (item.price - item.finalPrice) * quantity;
     }
   });
 
@@ -51,10 +54,10 @@ function Cart() {
                 <td> {book.name} </td>
                 <td> {quantity} </td>
                 <td className="cartT">
-                  {book.badge === "summer sale" ? (
+                  {book.finalPrice < book.price ? (
                     <>
                       <del>{book.price}</del>
-                      <ins>{book.price * 0.95}</ins>
+                      <ins>{book.finalPrice}</ins>
                     </>
                   ) : (
                     book.price

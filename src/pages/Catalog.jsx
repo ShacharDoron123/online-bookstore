@@ -1,10 +1,18 @@
 import Card from "../components/Card";
-import NavBar from "../components/Navbar";
-import { books, categories } from "../data/books";
-import { useState } from "react";
+import { fetchBooks } from "../api/books";
+import { useState,useEffect } from "react";
+
+const categories = ["Fantasy", "Fiction", "Dystopian", "Adventure", "Thriller"];
+
 function Catalog() {
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [books, setBooks] = useState([]);
+  
+   useEffect(() => {                               
+    fetchBooks().then(setBooks).catch(console.error);   
+  }, []);         
   let filterd;
 
   if (category === "") {
@@ -64,6 +72,7 @@ function Catalog() {
             img={book.img}
             badge={book.badge}
             price={book.price}
+            finalPrice={book.finalPrice}
             author={book.author}
           />
         ))}

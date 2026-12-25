@@ -1,21 +1,31 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { books } from "../data/books";
-import { useContext, useState } from "react";
+import { fetchBooks } from "../api/books";
+import { useContext, useState, useEffect } from "react";
 import { CartContext } from "../CartContext";
 
 function BookPage() {
+  const [books, setBooks] = useState([]);
+   useEffect(() => {                               
+    fetchBooks().then(setBooks).catch(console.error);   
+  }, []);       
+    
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
-  const { items, setItems, addToCart } = useContext(CartContext);
+  const { addToCart } = useContext(CartContext);
   let { name } = useParams();
   name = name.replaceAll("-", " ");
   let book = books.find((b) => b.name === name);
+
+ if (books.length == 0){
+    return <p>Loading...</p>
+  }
 
   if (book == null) {
     return <Navigate to="/page-not-found" />;
   }
 
   return (
+    
     <>
       <button className="back-btn" onClick={() => navigate(-1)}>
         back
@@ -37,10 +47,10 @@ function BookPage() {
           </ul>
           <div className="buy">
             <h3>
-              {book.badge === "summer sale" ? ( //will be change to a more secure way when i will add server side
+              {book.finalPrice < book.price ? (
                 <>
                   <del>{book.price}</del>
-                  <ins>{book.price * 0.95}</ins>
+                  <ins>{book.finalPrice}</ins>
                 </>
               ) : (
                 "Price: " + book.price
